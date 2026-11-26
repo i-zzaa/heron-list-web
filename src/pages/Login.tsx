@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react';
 import Login from '../foms/Login';
 import { getList } from '../server';
 import logoMark from '../assets/logo_negativo_multialcance.png';
-import logoLg from '../assets/logo-lg.jpg';
 
 import package_json from '../../package.json';
 
@@ -158,7 +157,37 @@ export default function LoginPage() {
   }, [getVersion]);
 
   return (
-    <div className="h-screen w-full flex bg-white">
+    <div className="min-h-screen lg:h-screen w-full flex flex-col lg:flex-row bg-[#662977] lg:bg-white">
+      {/* Celular: igual ao login do app das terapeutas (luck) — a marca é o
+          topo roxo da tela e o formulário sobe da base num painel branco
+          (o teclado cobre só a parte de baixo). No computador vale o painel
+          lateral logo abaixo. */}
+      <header className="lg:hidden relative shrink-0 h-[268px] flex flex-col items-center justify-center gap-1.5 overflow-hidden px-6 text-white">
+        {SCATTERED_PUZZLE_PIECES.map((piece, index) => (
+          <PuzzlePiece
+            key={index}
+            edges={piece.edges}
+            className={`absolute text-white ${piece.size} ${piece.opacity}`}
+            style={{ top: piece.top, left: piece.left, transform: `rotate(${piece.rotate}deg)` }}
+          />
+        ))}
+        <PuzzlePiece className="absolute top-8 left-6 w-11 h-11 text-white opacity-20 rotate-[-12deg]" />
+
+        <img
+          src={logoMark}
+          alt="Multi Alcance · Núcleo Terapêutico ABA"
+          className="relative w-[214px] h-auto"
+          style={{ filter: 'brightness(0) invert(1)', opacity: 0.95 }}
+        />
+        <span className="relative mt-1 flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-white">
+          <i className="pi pi-calendar" style={{ fontSize: 11 }} />
+          Agenda
+        </span>
+        <p className="relative m-0 text-[15px] font-bold text-yellow-400">
+          Cuidado que transforma.
+        </p>
+      </header>
+
       {/* Brand panel — hidden below the breakpoint where the form panel
           needs the full width. The wavy edge is one smooth blob curve
           drawn in white on top of the solid purple panel, not a jagged
@@ -227,24 +256,19 @@ export default function LoginPage() {
       {/* Form panel — padding/margens enxutos de propósito: em telas mais
           baixas (laptop com barra de endereço, zoom, etc.) o card inteiro
           precisa caber em h-screen sem precisar de scroll interno. */}
-      <div className="flex-1 flex flex-col min-h-0 overflow-y-auto bg-background">
-        <div className="flex-1 flex items-center justify-center px-6 py-4 min-h-0">
-          <div className="w-full max-w-sm bg-white rounded-2xl shadow-lg border border-gray-200 px-8 py-6 max-h-full overflow-y-auto">
-            {/* Compact brand lockup — only shown when the panel above is hidden */}
-            <div className="lg:hidden flex justify-center mb-5">
-              <img src={logoLg} alt="Multi Alcance" className="h-14" />
-            </div>
-
+      <div className="flex-1 flex flex-col min-h-0 lg:overflow-y-auto bg-white lg:bg-background rounded-t-[28px] lg:rounded-none">
+        <div className="flex-1 flex lg:items-center justify-center px-6 pt-7 pb-4 lg:py-4 min-h-0">
+          <div className="w-full max-w-[400px] lg:max-w-sm bg-white lg:rounded-2xl lg:shadow-lg lg:border lg:border-gray-200 lg:px-8 lg:py-6 lg:max-h-full lg:overflow-y-auto">
             <div className="hidden lg:flex justify-center mb-3">
               <div className="w-14 h-14 rounded-full bg-[#662977]/10 flex items-center justify-center">
                 <i className="pi pi-calendar text-violet-800" style={{ fontSize: 22 }} />
               </div>
             </div>
 
-            <h1 className="text-lg font-bold text-center text-gray-800">
+            <h1 className="text-[24px] lg:text-lg font-bold lg:text-center text-gray-800">
               Acesse sua agenda
             </h1>
-            <p className="text-gray-400 text-sm text-center mt-1 mb-4">
+            <p className="text-gray-800 lg:text-gray-400 text-[14px] lg:text-sm lg:text-center mt-1 mb-4">
               Entre com seu login e senha para continuar.
             </p>
 
