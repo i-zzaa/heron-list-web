@@ -1,0 +1,28 @@
+e2e/dashboard-sem-permissao.spec.ts
+  s_71bff8282c33fe::t_3f012138c70104 1-50
+  s_71bff8282c33fe::t_a0df8d92e7bcfb 51-61
+src/pages/Dashboard.tsx
+  s_71bff8282c33fe::t_39c7da376631ba 20,611-612,671-674,706,708-711,741,756
+src/pages/HomeRecepcao.tsx
+  s_71bff8282c33fe::t_dd8dc28f27ad9c 7,73-74
+src/pages/home.css
+  s_71bff8282c33fe::t_e0604eb2b365c0 159
+src/util/error.ts
+  s_71bff8282c33fe::t_ff2155d83ded6d 24-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b4f324efca9bb4696902988f391bb5a8acf59b17",
+  "prompts": {},
+  "sessions": {
+    "s_71bff8282c33fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c2d81f5-68ad-4055-84d9-c64c44112f76",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
