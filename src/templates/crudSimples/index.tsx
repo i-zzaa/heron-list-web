@@ -539,7 +539,7 @@ export default function CrudSimples({
         icone: iconButtonFooter || 'pi pi-bolt',
         rotulo: textButtonFooter,
         comTexto: true,
-        onClick: () => onClick(item_),
+        onClick: () => onClick(item_.id),
       });
     }
     if (ativo && podeLista('EDITAR')) {
