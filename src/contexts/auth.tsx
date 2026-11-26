@@ -6,7 +6,7 @@ import {
   useRef,
   useCallback,
 } from 'react';
-import { api, intercepttRoute } from '../server';
+import { api, intercepttRoute, removerInterceptadores } from '../server';
 import { permissionAuth } from './permission';
 import { useToast } from './toast';
 import { buildErrorToast } from '../util/error';
@@ -88,6 +88,9 @@ export const AuthProvider = ({ children }: Props) => {
     } catch (error) {
       console.error(error);
     }
+    // Depois do /logout (que ainda vai com o token): nenhum pedido seguinte
+    // pode sair com o token de quem saiu.
+    removerInterceptadores();
   }, [clearInactivityTimer]);
 
   const logoutByInactivity = useCallback(async () => {

@@ -16,8 +16,23 @@ export const api = axios.create({
   },
 });
 
+// Um interceptador só por vez. Antes, cada login somava um novo sem tirar o
+// anterior, e o axios roda o mais antigo por último — o pedido saía com o
+// token de quem entrou primeiro naquela aba (trocar a senha na troca
+// obrigatória gravava a senha nova na conta da pessoa anterior).
+let interceptadores: { pedido: number; resposta: number } | null = null;
+
+export const removerInterceptadores = () => {
+  if (!interceptadores) return;
+  api.interceptors.request.eject(interceptadores.pedido);
+  api.interceptors.response.eject(interceptadores.resposta);
+  interceptadores = null;
+};
+
 export const intercepttRoute = (token: string, login: string) => {
-  api.interceptors.request.use(
+  removerInterceptadores();
+
+  const pedido = api.interceptors.request.use(
     async (config: any) => {
       if (!config.url.endsWith('login')) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -32,7 +47,7 @@ export const intercepttRoute = (token: string, login: string) => {
     }
   );
 
-  api.interceptors.response.use(
+  const resposta = api.interceptors.response.use(
     (response) => {
       return response;
     },
@@ -48,6 +63,8 @@ export const intercepttRoute = (token: string, login: string) => {
       return Promise.reject(error);
     }
   );
+
+  interceptadores = { pedido, resposta };
 };
 
 export const dropDown = async (type: string, query?: string) => {
