@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { InputNumber } from 'primereact/inputnumber';
 import { Dropdown } from 'primereact/dropdown';
 import { moneyFormat } from '../../util/util';
+import { permissionAuth } from '../../contexts/permission';
 
 interface SessaoItem {
   especialidade?: string;
@@ -30,11 +31,15 @@ export const DataTableSessaoHeron = ({
   type,
 }: DataTableHeronProps) => {
   const [sessoes, setSessoes] = useState<SessaoItem[]>(value || []);
+  const { hasPermition } = permissionAuth();
+  // Valor da sessão do paciente tem código próprio: sem ele, a tabela mostra
+  // só as especialidades (a API também não manda nem altera o valor).
+  const verValores = !!hasPermition('CADASTRO_PACIENTES_VALORES_SESSAO');
   const columns =
     type === 'sessao'
       ? [
           { field: 'especialidade', header: 'Especialidade' },
-          { field: 'valor', header: 'Valor' },
+          ...(verValores ? [{ field: 'valor', header: 'Valor' }] : []),
         ]
       : [
           { field: 'funcao', header: 'Função' },

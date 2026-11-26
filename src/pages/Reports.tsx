@@ -511,16 +511,18 @@ export default function Reports() {
               </div>
             </div>
 
-            <div className="w-full sm:w-auto sm:min-w-[10rem]">
-              <ButtonHeron
-                text="Exportar Excel"
-                icon="pi pi-download"
-                type="outline"
-                size="full"
-                disabled={!registrosFiltrados.length}
-                onClick={gerarExcel}
-              />
-            </div>
+            {!!hasPermition('RELATORIOS_PT_LAUDOS_BOTAO_EXPORTAR') && (
+              <div className="w-full sm:w-auto sm:min-w-[10rem]">
+                <ButtonHeron
+                  text="Exportar Excel"
+                  icon="pi pi-download"
+                  type="outline"
+                  size="full"
+                  disabled={!registrosFiltrados.length}
+                  onClick={gerarExcel}
+                />
+              </div>
+            )}
           </header>
 
           {registrosFiltrados.length ? (
