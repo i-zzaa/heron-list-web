@@ -309,6 +309,16 @@ const usuariosFields: any = [
     customCol: 'col-span-6 sm:col-span-3',
     hidden: true,
   },
+  // Vai no carimbo do resumo da sessão (nome, especialidade e registro),
+  // junto da assinatura da terapeuta. Cada conselho tem o seu formato.
+  {
+    labelText: 'CRM / Registro no conselho',
+    id: 'registroConselho',
+    name: 'registroConselho',
+    type: 'text',
+    customCol: 'col-span-6 sm:col-span-3',
+    hidden: true,
+  },
   // {
   //   labelText: 'Comissão',
   //   id: 'comissao',

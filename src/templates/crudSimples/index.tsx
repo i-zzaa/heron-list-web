@@ -79,6 +79,7 @@ export default function CrudSimples({
   const isTerapeuta = [
     'especialidadeId',
     'funcoesId',
+    'registroConselho',
     'comissao',
     // 'fazDevolutiva',
     'cargaHoraria',
