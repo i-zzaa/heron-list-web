@@ -684,3 +684,17 @@
 .calendar-legend {
   border-top: 1px solid var(--heron-divider);
 }
+
+/* Campo de número (telefone, valor, data) em Inter: o .p-component do
+   PrimeReact força Raleway com !important e engolia o font-inter. */
+.label-float .font-inter,
+.label-float .font-inter input {
+  font-family: Inter, sans-serif !important;
+}
+
+/* O rótulo flutuante tem fundo branco e fica por cima do campo; o chip do
+   MultiSelect sobe acima dele pra não ser cortado. */
+.label-float .p-multiselect-token {
+  position: relative;
+  z-index: 1;
+}
