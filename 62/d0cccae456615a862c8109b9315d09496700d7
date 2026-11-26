@@ -1,0 +1,21 @@
+src/pages/Dashboard.tsx
+  s_71bff8282c33fe::t_a3222a1227fa45 622,703-706,725
+src/pages/Home.tsx
+  s_71bff8282c33fe::t_e0a754874ec9af 25-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "62d0cccae456615a862c8109b9315d09496700d7",
+  "prompts": {},
+  "sessions": {
+    "s_71bff8282c33fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c2d81f5-68ad-4055-84d9-c64c44112f76",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
