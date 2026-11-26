@@ -1,0 +1,21 @@
+src/components/dataTableSessao/index.tsx
+  s_71bff8282c33fe::t_c3d2d2a4b0538a 7,34-37,42
+src/pages/Reports.tsx
+  s_71bff8282c33fe::t_7f4f04e344535c 514-525
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "80c6c57a77275dd7768d714c91e85820d7075d83",
+  "prompts": {},
+  "sessions": {
+    "s_71bff8282c33fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c2d81f5-68ad-4055-84d9-c64c44112f76",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
