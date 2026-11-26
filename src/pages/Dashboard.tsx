@@ -619,7 +619,7 @@ export default function Dashboard() {
 
       await Promise.allSettled([
         loadSection('DASHBOARD_RESUMO', '/dashboard/resumo', (raw) => setResumo(buildResumo(raw))),
-        loadSection('DASHBOARD_RESUMO', '/dashboard/pacientes-convenio', (raw) =>
+        loadSection('DASHBOARD_PACIENTES_CONVENIO', '/dashboard/pacientes-convenio', (raw) =>
           setPacientesConvenio(buildPacientesConvenio(raw))
         ),
         loadSection('DASHBOARD_SESSOES_ESPECIALIDADE', '/dashboard/sessoes-especialidade', (raw) =>
@@ -700,7 +700,10 @@ export default function Dashboard() {
 
       {pode('DASHBOARD_RESUMO') && resumo.length > 0 && (
         <div className="home-grade">
-          {resumo.map((card) => (
+          {resumo
+            // "Pacientes ativos" tem código próprio, separado do resumo.
+            .filter((card) => card.label !== 'Pacientes ativos' || pode('DASHBOARD_PACIENTES_ATIVOS'))
+            .map((card) => (
             <section key={card.label} className="home-painel home-kpi s3">
               <span className="home-icone">
                 <i className={card.icon} />
@@ -719,7 +722,7 @@ export default function Dashboard() {
       )}
 
       <div className="home-grade">
-        {pode('DASHBOARD_RESUMO') && (
+        {pode('DASHBOARD_PACIENTES_CONVENIO') && (
           <Painel
             icon="pi pi-id-card"
             titulo="Pacientes por convênio"
