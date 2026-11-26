@@ -101,14 +101,13 @@ export default function Patient({ secao = SECAO_PADRAO }: { secao?: SecaoCadastr
     setLoading(true);
     setFilter(formState)
     try {
-      const format: any = mapFormValuesToPayload(
-        {
-          ...formState,
-          disabled: formState.disabled === undefined ? false : formState.disabled,
-          statusPacienteCod: STATUS_PACIENT_COD.crud_therapy,
-        },
-        { exclude: ['disabled'] }
-      );
+      // `disabled` vai pro servidor: desligado lista os ativos, ligado os
+      // inativos.
+      const format: any = mapFormValuesToPayload({
+        ...formState,
+        disabled: formState.disabled === undefined ? false : formState.disabled,
+        statusPacienteCod: STATUS_PACIENT_COD.crud_therapy,
+      });
 
       const response: any = await filter('paciente', format, `page=${pag.currentPage}&pageSize=${pag.pageSize}`);
       setPatients(resolveResponseData(response));
