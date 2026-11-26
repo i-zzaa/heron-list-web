@@ -1,0 +1,23 @@
+src/styles/primereact.css
+  s_71bff8282c33fe::t_53bd5802c75240 16,27,2762
+src/styles/theme.css
+  s_71bff8282c33fe::t_fd179a03e72e5c 1-13
+tailwind.config.cjs
+  s_71bff8282c33fe::t_28d4e102433ad9 58-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "e93c4f290c93cb06dce24e8de9ae0a416608a355",
+  "prompts": {},
+  "sessions": {
+    "s_71bff8282c33fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c2d81f5-68ad-4055-84d9-c64c44112f76",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
