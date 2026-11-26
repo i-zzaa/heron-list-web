@@ -1,3 +1,16 @@
+/* Números em Inter no sistema todo: esta fonte só tem os dígitos (0–9) da
+   Inter e vem na frente da Raleway em toda a pilha de fontes — os números
+   saem em Inter e o resto continua Raleway (a Raleway desenha os números
+   descendo da linha, como em letra de mão). */
+@font-face {
+  font-family: 'Inter Numeros';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2) format('woff2');
+  unicode-range: U+0030-0039;
+}
+
 /* Camada visual do Heron por cima do tema do PrimeReact (primereact.css).
    Mesma linguagem do filtro (templates/filter/styles.css): superfícies
    brancas com borda clara, cantos arredondados, sombra levemente roxa e

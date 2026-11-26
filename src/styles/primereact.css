@@ -13,7 +13,7 @@
 }
 
 .p-component {
-  font-family: Raleway, sans-serif !important;
+  font-family: 'Inter Numeros', Raleway, sans-serif !important;
 }
 
 
@@ -24,7 +24,7 @@ textarea {
 
 .p-calendar,
 .p-datepicker-calendar {
-  font-family: sans-serif !important;
+  font-family: 'Inter Numeros', sans-serif !important;
 }
 
 .dialog-demo .p-button {
@@ -2759,7 +2759,7 @@ textarea {
   border: 1px solid #dee2e6;
   border-width: 0 0 1px 0;
   padding: 1rem 1rem;
-  font-family: sans-serif;
+  font-family: 'Inter Numeros', sans-serif;
 }
 .p-datatable .p-datatable-tbody > tr > td .p-row-toggler,
 .p-datatable .p-datatable-tbody > tr > td .p-row-editor-init,

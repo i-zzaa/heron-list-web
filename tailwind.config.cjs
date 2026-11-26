@@ -55,7 +55,8 @@ module.exports = {
           '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(102, 41, 119, 0.05)',
       },
       fontFamily: {
-        sans: ['Raleway', 'sans-serif'],
+        // 'Inter Numeros' só tem os dígitos: números em Inter (styles/theme.css).
+        sans: ['Inter Numeros', 'Raleway', 'sans-serif'],
         'sans-serif': 'sans-serif',
         inter: 'Inter',
       },
