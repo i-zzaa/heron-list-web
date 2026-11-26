@@ -1,0 +1,19 @@
+src/pages/Patient.tsx
+  s_71bff8282c33fe::t_70a4506b791452 104-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3f465c8a6368f203764c03a14f400f1584200aff",
+  "prompts": {},
+  "sessions": {
+    "s_71bff8282c33fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c2d81f5-68ad-4055-84d9-c64c44112f76",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
