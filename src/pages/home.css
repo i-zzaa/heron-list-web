@@ -156,6 +156,7 @@
   .home-heron .home-grade > .s6 { grid-column: span 6; }
   .home-heron .home-grade > .s7 { grid-column: span 7; }
   .home-heron .home-grade > .s8 { grid-column: span 8; }
+  .home-heron .home-grade > .s12 { grid-column: span 12; }
 }
 
 /* ---------- Painel ---------- */

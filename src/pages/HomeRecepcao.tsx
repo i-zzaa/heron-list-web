@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { getList } from '../server';
 import { permissionAuth } from '../contexts/permission';
 import { useToast } from '../contexts/toast';
-import { buildErrorToast } from '../util/error';
+import { buildErrorToast, isSemPermissao } from '../util/error';
 import { Painel, Vazio } from './Dashboard';
 
 // Home da recepção (secretária): o que precisa dela hoje, recortado pelas
@@ -70,7 +70,8 @@ export default function HomeRecepcao({ unidadeId }: { unidadeId?: number }) {
         const raw = await getList(`${endpoint}${query}`);
         if (!cancelado) aplicar(raw);
       } catch (error) {
-        if (!cancelado) {
+        // Sem permissão para o bloco: ele só não aparece.
+        if (!cancelado && !isSemPermissao(error)) {
           renderToast(buildErrorToast(error, 'Não foi possível carregar a visão da recepção.'));
         }
       }

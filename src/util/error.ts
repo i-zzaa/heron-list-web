@@ -21,6 +21,12 @@ const isMustChangePasswordError = (error: any): boolean => {
   );
 };
 
+// 403 de permissão (o grupo ou o perfil não libera aquela rota), fora o de
+// troca de senha obrigatória. Painel que monta blocos por permissão usa isso
+// para simplesmente não mostrar o bloco, sem toast.
+export const isSemPermissao = (error: any): boolean =>
+  error?.response?.status === 403 && !isMustChangePasswordError(error);
+
 export interface ErrorInfo {
   code: string;
   message: string;

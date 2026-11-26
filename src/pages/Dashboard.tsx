@@ -17,7 +17,7 @@ import { getList } from '../server';
 import { LoadingHeron } from '../components/loading';
 import { permissionAuth } from '../contexts/permission';
 import { useToast } from '../contexts/toast';
-import { buildErrorToast } from '../util/error';
+import { buildErrorToast, isSemPermissao } from '../util/error';
 import { resolveResponseData } from '../util/pagination';
 
 ChartJS.register(
@@ -608,7 +608,8 @@ export default function Dashboard() {
         const raw = await getList(`${endpoint}?periodo=${periodo}`);
         if (!cancelled) apply(raw);
       } catch (error) {
-        if (!cancelled) {
+        // Sem permissão para o bloco: ele só não aparece.
+        if (!cancelled && !isSemPermissao(error)) {
           renderToast(buildErrorToast(error, `Não foi possível carregar "${endpoint}".`));
         }
       }
@@ -667,6 +668,10 @@ export default function Dashboard() {
   }
 
   const pode = (tag: string) => Boolean(hasPermition(tag));
+  // "Pacientes ativos" tem código próprio, separado do resumo.
+  const cardsResumo = resumo.filter(
+    (card) => card.label !== 'Pacientes ativos' || pode('DASHBOARD_PACIENTES_ATIVOS')
+  );
   const totalConvenios = pacientesConvenio.reduce((soma, c) => soma + c.quantidade, 0);
 
   return (
@@ -698,13 +703,12 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {pode('DASHBOARD_RESUMO') && resumo.length > 0 && (
+      {pode('DASHBOARD_RESUMO') && cardsResumo.length > 0 && (
         <div className="home-grade">
-          {resumo
-            // "Pacientes ativos" tem código próprio, separado do resumo.
-            .filter((card) => card.label !== 'Pacientes ativos' || pode('DASHBOARD_PACIENTES_ATIVOS'))
-            .map((card) => (
-            <section key={card.label} className="home-painel home-kpi s3">
+          {cardsResumo.map((card) => (
+            // Os cards dividem a linha: 4 lado a lado, ou 3, 2, 1 quando
+            // algum não é do grupo do usuário.
+            <section key={card.label} className={`home-painel home-kpi s${12 / cardsResumo.length}`}>
               <span className="home-icone">
                 <i className={card.icon} />
               </span>
@@ -734,7 +738,7 @@ export default function Dashboard() {
                 </>
               ) : undefined
             }
-            className="s5"
+            className={pode('DASHBOARD_SESSOES_ESPECIALIDADE') ? 's5' : 's12'}
           >
             {pacientesConvenio.length ? (
               <PacientesPorConvenio convenios={pacientesConvenio} />
@@ -749,7 +753,7 @@ export default function Dashboard() {
             icon="pi pi-chart-bar"
             titulo="Sessões por especialidade"
             subtitulo="Sessões realizadas no período"
-            className="s7"
+            className={pode('DASHBOARD_PACIENTES_CONVENIO') ? 's7' : 's12'}
           >
             {especialidadeChart?.labels?.length ? (
               <div style={{ height: 280 }}>
