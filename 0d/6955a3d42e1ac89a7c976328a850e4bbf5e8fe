@@ -1,0 +1,19 @@
+src/pages/cadastro/cadastro.css
+  s_9f3b2374c56f3d::t_3de00abeadb669 433,435-436,448
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "0d6955a3d42e1ac89a7c976328a850e4bbf5e8fe",
+  "prompts": {},
+  "sessions": {
+    "s_9f3b2374c56f3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b48b68f-5b87-45bd-b6d2-9babff54956f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
