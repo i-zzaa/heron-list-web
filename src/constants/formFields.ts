@@ -644,6 +644,20 @@ const filterCalendarFields = [
     singleSelect: false,
   },
   {
+    // Só aparece para quem tem mais de uma unidade (ver ScheduleCalendar).
+    permission: 'AGENDA_CALENDARIO_FILTRO_SELECT_UNIDADE',
+    labelText: 'Unidade',
+    labelFor: 'unidades',
+    id: 'unidadeId',
+    name: 'unidades',
+    autoComplete: 'unidade',
+    isRequired: false,
+    placeholder: 'unidade',
+    customCol: 'col-span-6 sm:col-span-3',
+    type: 'select',
+    singleSelect: true,
+  },
+  {
     permission: 'AGENDA_CALENDARIO_FILTRO_SELECT_MODALIDADE',
     labelText: 'Modalidade',
     labelFor: 'modalidades',

@@ -276,7 +276,12 @@ export default function ScheduleCalendar() {
           id="form-filter-patient"
           legend="Filtro"
           nameButton="Agendar"
-          fields={fieldsConst}
+          fields={
+            // Com uma unidade só no cadastro, o filtro de Unidade não aparece.
+            (dropDownList?.unidades?.length ?? 0) > 1
+              ? fieldsConst
+              : fieldsConst.filter((field) => field.id !== 'unidadeId')
+          }
           onSubmit={handleSubmitFilter}
           onReset={handleResetFilter}
           screen="AGENDA_CALENDARIO"
@@ -325,7 +330,14 @@ export default function ScheduleCalendar() {
           <CalendarComponent
             openModalEdit={renderModalView}
             events={evenetsList}
-            resources={dropDownList?.localidades}
+            resources={
+              // Com Unidade no filtro, a visão Salas mostra só as salas dela.
+              filter?.unidadeId?.id
+                ? (dropDownList?.localidades || []).filter(
+                    (sala: any) => sala?.unidadeId === filter.unidadeId.id
+                  )
+                : dropDownList?.localidades
+            }
             onRangeChange={renderEvents}
             dateClick={handleCalendarDateClick}
           />

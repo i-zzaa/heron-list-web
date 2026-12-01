@@ -330,6 +330,13 @@ export const DropdownProvider = ({ children }: Props) => {
       // Usado pela visão "Salas" da agenda pra montar as colunas por
       // localidade — sem isso o CalendarComponent nunca recebe `resources`.
       localidades: await renderLocalidade(),
+      // Unidades do cadastro de quem está logado (filtro de Unidade).
+      unidades: await getList('/evento/unidades')
+        .then((raw: any) => {
+          const lista = resolveResponseData(raw);
+          return Array.isArray(lista) ? lista : [];
+        })
+        .catch(() => []),
     };
 
     return dropDownList;
