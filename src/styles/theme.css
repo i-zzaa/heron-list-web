@@ -453,6 +453,12 @@
   opacity: 0.55;
 }
 
+/* Mesmo horário: o bloco ativo fica por cima do cancelado, que só aparece
+   na faixa que sobra à esquerda. */
+.rbc-calendar .rbc-day-slot .rbc-event.calendar-event:not(.calendar-event-canceled) {
+  z-index: 2;
+}
+
 /* Horário vago (paciente "Livre"): tracejado, sem cor de especialidade. */
 .rbc-calendar .rbc-day-slot .rbc-event.calendar-event--livre {
   background: #ffffff !important;

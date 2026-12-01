@@ -1416,10 +1416,15 @@ const CalendarComponentBase = ({
         return { className };
       }
 
+      const tint = hexToRgba(color, 0.14) || 'rgba(102, 41, 119, 0.14)';
+
       return {
         className,
         style: {
-          backgroundColor: hexToRgba(color, 0.14) || 'rgba(102, 41, 119, 0.14)',
+          // Tinta clarinha sobre branco opaco: no mesmo horário o rbc
+          // sobrepõe os blocos, e com fundo translúcido o de baixo
+          // (ex.: cancelado) aparecia através do de cima.
+          background: `linear-gradient(${tint}, ${tint}), #ffffff`,
           borderLeftColor: color,
         },
       };
