@@ -264,7 +264,7 @@ export const ViewEvento = ({
               <ButtonHeron
                 text="Atestado"
                 icon="pi pi-book"
-                type="outline"
+                type="second"
                 size="full"
                 onClick={onClickSecond}
               />
