@@ -265,9 +265,8 @@ export default function ScheduleCalendar() {
     loadFilters();
   }, []);
 
-  useEffect(() => {
-    renderEvents();
-  }, []);
+  // A primeira busca de eventos sai do CalendarComponent, com o range que ele
+  // abre na tela (ver `buscouRangeInicial` lá).
 
   return (
     <div className="h-max-screen" data-testid="agenda-page">

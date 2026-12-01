@@ -1,4 +1,4 @@
-import { Component, createRef, memo, useCallback, useMemo, useState } from 'react';
+import { Component, createRef, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, momentLocalizer, View, Views } from 'react-big-calendar';
 // Imports "profundos": não fazem parte da API pública do pacote, mas são as
 // peças que as próprias views "Semana"/"Mês" embrulham por baixo dos panos
@@ -1157,10 +1157,13 @@ const CalendarComponentBase = ({
   );
   const [roomMode, setRoomMode] = useState(false);
   const [visibleRange, setVisibleRange] = useState<{ start: Date; end: Date }>(
-    () => ({
-      start: moment().day(1).startOf('day').toDate(),
-      end: moment().day(6).endOf('day').toDate(),
-    })
+    () => {
+      const range = computeRangeForView(date, view);
+      return {
+        start: moment(range.start).startOf('day').toDate(),
+        end: moment(range.end).endOf('day').toDate(),
+      };
+    }
   );
 
   const normalizedResources = useMemo(() => {
@@ -1307,6 +1310,17 @@ const CalendarComponentBase = ({
     },
     [onRangeChange]
   );
+
+  // A primeira busca usa o range que o calendário abre (semana, ou o dia no
+  // celular). A página buscava o mês corrente, e numa semana que começa no
+  // mês anterior (ex. 30/11–05/12) os dias de fora só apareciam depois de
+  // navegar. Roda uma vez: `onRangeChange` muda de identidade a cada busca.
+  const buscouRangeInicial = useRef(false);
+  useEffect(() => {
+    if (buscouRangeInicial.current) return;
+    buscouRangeInicial.current = true;
+    applyRange(visibleRange.start, visibleRange.end, view);
+  }, [applyRange, visibleRange, view]);
 
   // Botões de prev/next da toolbar — em modo Salas (grid próprio, sem
   // `<Calendar>` montado) avança/volta um dia; nas demais views replica a
