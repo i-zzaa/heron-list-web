@@ -1,8 +1,7 @@
 import moment from 'moment';
 import { Dialog } from 'primereact/dialog';
 import { ReactNode, useEffect, useState } from 'react';
-import { ATENDENTE, DESENVOLVEDOR, TERAPEUTA, permissionAuth } from '../../contexts/permission';
-import { isProfile } from '../../util/permissions';
+import { permissionAuth } from '../../contexts/permission';
 import {
   diffWeek,
   firtUpperCase,
@@ -70,23 +69,33 @@ export const ViewEvento = ({
   onClickSecond
 }: Props) => {
   const [buttonEdit, setButtonEdit] = useState(true);
-  const { hasPermition, perfil } = permissionAuth();
+  const { hasPermition } = permissionAuth();
 
   const isLivre = evento.paciente.nome === STATUS_EVENTS.livre;
   const corEspecialidade = evento.especialidade?.cor || '#662977';
 
+  // Mesmo esquema do Atestado: vale a flag do backend (permissão
+  // AGENDA_CALENDARIO_EVENTO_ATENDIDO do grupo); a conta local é reserva.
   const canMarkAsAttended =
-    (isProfile(perfil, DESENVOLVEDOR) || isProfile(perfil, TERAPEUTA)) &&
-    evento.statusEventos.nome !== STATUS_EVENTS.atendido &&
-    !isInPast(evento.date) &&
-    !isLivre;
+    typeof evento?.podeMarcarAtendido === 'boolean'
+      ? evento.podeMarcarAtendido
+      : hasPermition('AGENDA_CALENDARIO_EVENTO_ATENDIDO') &&
+        evento.statusEventos.nome !== STATUS_EVENTS.atendido &&
+        !isInPast(evento.date) &&
+        !isLivre;
 
+  // Quem decide é o backend (podeMarcarAtestado): ele conta o prazo de 48h
+  // a partir do FIM da sessão e mantém o botão quando a família já mandou o
+  // atestado pelo app. A conta local abaixo não olhava prazo nenhum — fica
+  // só de reserva para resposta sem a flag.
   const canMarkAsAttested =
-    (isProfile(perfil, DESENVOLVEDOR) || isProfile(perfil, ATENDENTE)) &&
-    isInPast(evento.date) &&
-    !isLivre &&
-    evento.statusEventos.nome !== STATUS_EVENTS.atendido &&
-    evento.statusEventos.nome !== STATUS_EVENTS.atestado;
+    typeof evento?.podeMarcarAtestado === 'boolean'
+      ? evento.podeMarcarAtestado
+      : hasPermition('AGENDA_CALENDARIO_EVENTO_ATESTADO') &&
+        isInPast(evento.date) &&
+        !isLivre &&
+        evento.statusEventos.nome !== STATUS_EVENTS.atendido &&
+        evento.statusEventos.nome !== STATUS_EVENTS.atestado;
 
   const canEdit = hasPermition('AGENDA_CALENDARIO_LISTA_EDITAR') && buttonEdit;
   const canDelete =

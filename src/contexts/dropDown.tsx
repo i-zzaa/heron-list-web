@@ -1,12 +1,6 @@
 import { createContext, useContext, useCallback } from 'react';
 import { dropDown, getList } from '../server';
-import {
-  COORDENADOR,
-  COORDENADOR_TERAPEUTA,
-  permissionAuth,
-  TERAPEUTA,
-} from './permission';
-import { isProfile } from '../util/permissions';
+import { permissionAuth } from './permission';
 import { resolveResponseData } from '../util/pagination';
 import {
   SITUACAO_DOCUMENTO_OPTIONS,
@@ -55,7 +49,7 @@ const DropdownContext = createContext<DropdownContextData>(
 );
 
 export const DropdownProvider = ({ children }: Props) => {
-  const { perfil } = permissionAuth();
+  const { hasPermition } = permissionAuth();
 
   const weekOption = [
     { nome: 'S', value: 1 },
@@ -318,11 +312,9 @@ export const DropdownProvider = ({ children }: Props) => {
 
   const renderDropdownCalendar = async (statusPacienteCod: string) => {
     let pacientes;
-    if (
-      isProfile(perfil, COORDENADOR) ||
-      isProfile(perfil, COORDENADOR_TERAPEUTA) ||
-      isProfile(perfil, TERAPEUTA)
-    ) {
+    // Sem AGENDA_CALENDARIO_FILTRO_TODOS_PACIENTES, o filtro lista só os
+    // pacientes do próprio usuário (antes: por perfil Terapeuta/Coordenador).
+    if (!hasPermition('AGENDA_CALENDARIO_FILTRO_TODOS_PACIENTES')) {
       const auth: any = await sessionStorage.getItem('auth');
       const user = JSON.parse(auth);
       pacientes = await renderPacientesTerapeuta(user.id);
