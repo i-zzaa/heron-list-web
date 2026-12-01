@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { deleteItem, getList, update } from '../server';
 import { Card, Confirm, Filter, Modal } from '../components';
 import { CalendarComponent } from '../components/calendar';
@@ -70,8 +70,14 @@ export default function ScheduleCalendar() {
   // ScheduleCalendar, o que por si só não afeta o calendário (não é passada
   // como prop pra ele), mas é pré-requisito pra renderEvents abaixo também
   // poder ser estável.
+  // Só a busca mais recente pode pintar a agenda: com pesquisas seguidas
+  // (ou Limpar logo depois de Pesquisar) a resposta mais lenta chegava por
+  // último e trocava a lista pelo filtro antigo.
+  const lastRequestRef = useRef(0);
+
   const fetchEventsWithFilter = useCallback(
     async (dateRange: any, activeFilter: Record<string, any> = {}) => {
+      const requestId = ++lastRequestRef.current;
       setLoading(true);
 
       try {
@@ -84,11 +90,13 @@ export default function ScheduleCalendar() {
         const response: any = await getList(
           `${filterUrl}${separator}_ts=${Date.now()}`
         );
+        if (requestId !== lastRequestRef.current) return;
         setEventsList(normalizeCalendarEvents(resolveResponseData(response)));
       } catch (error) {
+        if (requestId !== lastRequestRef.current) return;
         renderToast(buildErrorToast(error, 'Não foi possível carregar os eventos da agenda!'));
       } finally {
-        setLoading(false);
+        if (requestId === lastRequestRef.current) setLoading(false);
       }
     },
     [renderToast]

@@ -55,7 +55,16 @@ export function Filter({
     !!onInclude && !!hasPermition(`${screen}_FILTRO_BOTAO_CADASTRAR`);
 
   const handleReset = () => {
-    reset(defaultValues);
+    // Zera cada campo com null explícito: com reset(undefined) o
+    // Controller dos selects mantinha a opção antiga na tela, e a próxima
+    // pesquisa voltava a mandar o filtro que parecia limpo.
+    const emptyValues = fields
+      .filter((field: any) => field.type === 'select')
+      .reduce(
+        (acc: Record<string, any>, field: any) => ({ ...acc, [field.id]: null }),
+        {}
+      );
+    reset({ ...emptyValues, ...(defaultValues || {}) });
     onReset();
   };
 
@@ -163,6 +172,10 @@ export function Filter({
                         icon="pi pi-filter-slash"
                         type="outline"
                         size="full"
+                        // Sem type="button" o Limpar também submetia o
+                        // form: disparava uma pesquisa junto com o reset e
+                        // as duas respostas brigavam pela tela.
+                        htmlType="button"
                         onClick={handleReset}
                       />
                     )}
@@ -174,7 +187,7 @@ export function Filter({
                         size="full"
                         loading={loading}
                         disabled={searchDisabled}
-                        onClick={() => handleSubmit(handleSubmit2)}
+                        htmlType="submit"
                       />
                     )}
                   </>
