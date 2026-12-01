@@ -10,7 +10,7 @@ import {
   weekDay,
 } from '../../util/util';
 import { ButtonHeron } from '../button';
-import { STATUS_EVENTS, getStatusEventoTone } from '../../constants/schedule';
+import { STATUS_EVENTS, getStatusEventoTone, statusExibidoDoEvento } from '../../constants/schedule';
 
 interface Props {
   evento: any;
@@ -73,6 +73,7 @@ export const ViewEvento = ({
 
   const isLivre = evento.paciente.nome === STATUS_EVENTS.livre;
   const corEspecialidade = evento.especialidade?.cor || '#662977';
+  const statusExibido = statusExibidoDoEvento(evento);
 
   // Mesmo esquema do Atestado: vale a flag do backend (permissão
   // AGENDA_CALENDARIO_EVENTO_ATENDIDO do grupo); a conta local é reserva.
@@ -184,11 +185,11 @@ export const ViewEvento = ({
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center px-2.5 py-1 rounded-full text-md font-bold ${getStatusEventoTone(
-              evento.statusEventos.nome
+              statusExibido
             )}`}
             data-testid="view-evento-status"
           >
-            {evento.statusEventos.nome}
+            {statusExibido}
           </span>
           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-md text-gray-800 border border-gray-200">
             {modalidadeLabel()}

@@ -17,7 +17,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { RRule } from 'rrule';
 import moment from 'moment';
 import { firtUpperCase, formatdateeua, getDateFormat } from '../../util/util';
-import { getStatusEventoTone } from '../../constants/schedule';
+import { getStatusEventoTone, statusExibidoDoEvento } from '../../constants/schedule';
 
 // Esses 5 módulos são CJS puro (`exports.default = X`) — em dev o Vite
 // desembrulha o default direitinho, mas no bundle de produção o
@@ -647,10 +647,7 @@ class MonthNoSunday extends Component<any, any> {
   }
 }
 
-const getStatusName = (eventItem: any) =>
-  String(
-    eventItem?.statusEventos?.nome || eventItem?.statusEventos || eventItem?.status || ''
-  ).trim();
+const getStatusName = (eventItem: any) => statusExibidoDoEvento(eventItem);
 
 const isAttendedEvent = (eventItem: any) =>
   getStatusName(eventItem).toLowerCase() === 'atendido';

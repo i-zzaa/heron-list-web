@@ -4,6 +4,22 @@ export enum STATUS_EVENTS {
   livre = 'Livre',
 }
 
+// Status que a agenda mostra. Sessão registrada conta como atendimento
+// (`isAttended` vem da API) mesmo que o status do evento não tenha virado
+// "Atendido" ao salvar a sessão — senão o card dizia "Confirmado" e o
+// botão de Atestado sumia sem explicação. Cancelado continua cancelado.
+export const statusExibidoDoEvento = (evento: any): string => {
+  const nome = String(
+    evento?.statusEventos?.nome || evento?.statusEventos || evento?.status || ''
+  ).trim();
+  const codigo = String(evento?.statusEventos?.codigo || '').toLowerCase();
+  const cancelado = codigo
+    ? codigo.startsWith('cancelado')
+    : nome.toLowerCase().includes('cancelado');
+
+  return evento?.isAttended === true && !cancelado ? STATUS_EVENTS.atendido : nome;
+};
+
 // Cores do selo de status do evento (agenda e detalhe do evento).
 export const getStatusEventoTone = (nome?: string | null) => {
   const status = String(nome || '').trim().toLowerCase();
