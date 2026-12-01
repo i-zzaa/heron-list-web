@@ -1,0 +1,26 @@
+src/pages/ScheduleCalendar.tsx
+  s_0864e6953dcc3b::t_0138a0de28158d 333-340
+  s_0864e6953dcc3b::t_a516c8a73b22ce 279-284
+src/contexts/dropDown.tsx
+  s_0864e6953dcc3b::t_a516c8a73b22ce 333-334,339
+  s_0864e6953dcc3b::t_5762ea09efc674 335-338
+src/constants/formFields.ts
+  s_0864e6953dcc3b::t_a516c8a73b22ce 647-659
+  s_0864e6953dcc3b::t_8e0e284bd29faa 646
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "75b14b7f693824aa492597647357017c2162201a",
+  "prompts": {},
+  "sessions": {
+    "s_0864e6953dcc3b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85f929eb-e761-45b3-818c-547c7cc9c14f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
