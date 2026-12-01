@@ -234,11 +234,27 @@ export default function ScheduleCalendar() {
 
   // useCallback: passada como dateClick pro CalendarComponent memoizado
   // (idem renderModalView, só setters estáveis).
-  const handleCalendarDateClick = useCallback((dataInicio: string) => {
-    setEvent({ dataInicio });
-    setOpen(true);
-    setIsEdit(false);
-  }, []);
+  // Dia já passado não abre o formulário: não se agenda no passado (o form
+  // também recusa dataInicio antes de hoje, mas só ao salvar).
+  const handleCalendarDateClick = useCallback(
+    (dataInicio: string) => {
+      const hoje = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD local
+      if (dataInicio < hoje) {
+        renderToast({
+          type: 'warning',
+          title: '',
+          message: 'Não é possível agendar em uma data que já passou.',
+          open: true,
+        });
+        return;
+      }
+
+      setEvent({ dataInicio });
+      setOpen(true);
+      setIsEdit(false);
+    },
+    [renderToast]
+  );
 
   useEffect(() => {
     const loadFilters = async () => {
