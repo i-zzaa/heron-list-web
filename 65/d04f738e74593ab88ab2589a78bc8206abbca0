@@ -1,0 +1,24 @@
+src/contexts/dropDown.tsx
+  s_0864e6953dcc3b::t_2d4acc300415f9 315-317
+  s_0864e6953dcc3b::t_566be254d8cda2 3,52
+src/components/view-evento/index.tsx
+  s_0864e6953dcc3b::t_e46a8e1ba8ec18 87-90,92-93,95-98
+  s_0864e6953dcc3b::t_8d18aefc2ed01b 94
+  s_0864e6953dcc3b::t_2d4acc300415f9 4,72,77-78,80-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "65d04f738e74593ab88ab2589a78bc8206abbca0",
+  "prompts": {},
+  "sessions": {
+    "s_0864e6953dcc3b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85f929eb-e761-45b3-818c-547c7cc9c14f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
