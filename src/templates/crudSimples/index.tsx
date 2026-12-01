@@ -30,6 +30,7 @@ import { useDropdown } from '../../contexts/dropDown';
 import { moneyFormat, nomesDasUnidades } from '../../util/util';
 import Pagination from '../../components/Pagination';
 import { PERFIL } from '../../constants/user';
+import { SIGLAS_CONSELHO } from '../../constants/siglasConselho';
 import {
   buildPaginationState,
   resolveResponseData,
@@ -79,6 +80,7 @@ export default function CrudSimples({
   const isTerapeuta = [
     'especialidadeId',
     'funcoesId',
+    'siglaConselhoId',
     'registroConselho',
     'comissao',
     // 'fazDevolutiva',
@@ -128,6 +130,13 @@ export default function CrudSimples({
 
       formatValues[index] = userState[index].id;
     });
+
+    // O select da sigla usa o sufixo "Id" pra ganhar o mesmo tratamento
+    // dos outros selects (objeto -> id), mas o backend grava a sigla em si.
+    if ('siglaConselhoId' in formatValues) {
+      formatValues.siglaConselho = formatValues.siglaConselhoId ?? null;
+      delete formatValues.siglaConselhoId;
+    }
 
     delete formatValues.search;
     return formatValues;
@@ -355,7 +364,7 @@ export default function CrudSimples({
       case 'select':
       case 'multiselect':
       case 'picker':
-        return dropDownList[field.name];
+        return field.options ?? dropDownList[field.name];
       default:
         return undefined;
     }
@@ -455,6 +464,12 @@ export default function CrudSimples({
       elemento.unidadeId = findOptionById(
         currentDropDownList.unidades,
         elemento.unidadeId || elemento.unidade
+      );
+    }
+
+    if (elemento.siglaConselho) {
+      elemento.siglaConselhoId = SIGLAS_CONSELHO.find(
+        (opcao) => opcao.id === elemento.siglaConselho
       );
     }
 

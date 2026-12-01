@@ -1,3 +1,4 @@
+import { SIGLAS_CONSELHO } from './siglasConselho';
 const loginFields = [
   {
     labelText: 'Login',
@@ -309,10 +310,21 @@ const usuariosFields: any = [
     customCol: 'col-span-6 sm:col-span-3',
     hidden: true,
   },
-  // Vai no carimbo do resumo da sessão (nome, especialidade e registro),
-  // junto da assinatura da terapeuta. Cada conselho tem o seu formato.
+  // Sigla + código vão no carimbo do resumo da sessão (nome, especialidade
+  // e registro), junto da assinatura da terapeuta. A sigla sai de uma lista
+  // fixa (SIGLAS_CONSELHO); o código é livre — cada conselho tem o seu
+  // formato.
   {
-    labelText: 'CRM / Registro no conselho',
+    labelText: 'Sigla do conselho / CBO',
+    id: 'siglaConselhoId',
+    name: 'siglasConselho',
+    type: 'select',
+    options: SIGLAS_CONSELHO,
+    customCol: 'col-span-6 sm:col-span-3',
+    hidden: true,
+  },
+  {
+    labelText: 'Código do registro',
     id: 'registroConselho',
     name: 'registroConselho',
     type: 'text',
