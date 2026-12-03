@@ -66,10 +66,15 @@ const perfis: Option[] = [
   { id: 2, nome: 'Terapeuta' },
 ];
 
-const permissoes: Option[] = [
-  { id: 1, nome: 'CADASTRO_USUARIOS' },
-  { id: 2, nome: 'CADASTRO_STATUS_EVENTOS' },
-  { id: 3, nome: 'CADASTRO_PACIENTES' },
+// cod/descricao como vêm de GET /permissao/dropdown (a lista de grupos
+// mostra a descrição e filtra por sistema pelo prefixo do código).
+const permissoes: (Option & { cod: string; descricao: string })[] = [
+  { id: 1, nome: 'CADASTRO_USUARIOS', cod: 'CADASTRO_USUARIOS', descricao: 'Cadastro: usuários' },
+  { id: 2, nome: 'CADASTRO_STATUS_EVENTOS', cod: 'CADASTRO_STATUS_EVENTOS', descricao: 'Cadastro: status de eventos' },
+  { id: 3, nome: 'CADASTRO_PACIENTES', cod: 'CADASTRO_PACIENTES', descricao: 'Cadastro: pacientes' },
+  { id: 4, nome: 'APP_RESUMOS', cod: 'APP_RESUMOS', descricao: 'App: tela Resumos de sessão' },
+  { id: 5, nome: 'APP_PACIENTES_TODOS', cod: 'APP_PACIENTES_TODOS', descricao: 'App: ver todos os pacientes' },
+  { id: 6, nome: 'FINANCEIRO_FILTRO_SELECT_PACIENTE', cod: 'FINANCEIRO_FILTRO_SELECT_PACIENTE', descricao: 'Financeiro: filtro de paciente' },
 ];
 
 const especialidades: Option[] = [
