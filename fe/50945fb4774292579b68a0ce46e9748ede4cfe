@@ -1,0 +1,23 @@
+src/components/pickListHeron/index.tsx
+  s_b95afe1793033c::t_ec2fa903c343ed 6,17-81,89-90,92-97,99-108,110,142-143,145-160
+e2e/cadastro-grupo-permissoes.spec.ts
+  s_b95afe1793033c::t_ed572b55858129 56-98
+e2e/cadastros/support.ts
+  s_b95afe1793033c::t_1cdd124add1fa1 69-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "fe50945fb4774292579b68a0ce46e9748ede4cfe",
+  "prompts": {},
+  "sessions": {
+    "s_b95afe1793033c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8dc6700f-90d5-44ed-b60c-6de758ab1a04",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
